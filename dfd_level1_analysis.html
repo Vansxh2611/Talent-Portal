@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 1 DFD Analysis - Recruitment System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Include Mermaid.js -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      line-height: 1.6;
+      padding: 40px 20px;
+      margin: 0;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    h1, h2, h3 {
+      color: #f8fafc;
+    }
+    h1 {
+      text-align: center;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #94a3b8;
+      margin-bottom: 40px;
+    }
+    .diagram-container {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      margin-bottom: 40px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .analysis-section {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      margin-bottom: 20px;
+    }
+    .process-card {
+      background: #0f172a;
+      padding: 20px;
+      border-radius: 8px;
+      border-left: 4px solid #0ea5e9;
+      margin-bottom: 20px;
+    }
+    .process-card h3 {
+      margin-top: 0;
+      color: #38bdf8;
+    }
+    ul {
+      padding-left: 20px;
+      color: #cbd5e1;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    strong {
+      color: #f8fafc;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.8em;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+    .tag-admin { background: rgba(124, 58, 237, 0.2); color: #a78bfa; border: 1px solid rgba(124, 58, 237, 0.4); }
+    .tag-recruiter { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.4); }
+    .tag-candidate { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Level 1 Data Flow Diagram (DFD) Analysis</h1>
+  <p class="subtitle">Recruitment Management System</p>
+
+  <div class="diagram-container">
+    <div class="mermaid">
+      graph TD
+          %% Styling
+          classDef entity fill:#1e293b,stroke:#cbd5e1,stroke-width:2px,color:#f8fafc;
+          classDef process fill:#0284c7,stroke:#bae6fd,stroke-width:2px,color:#f0f9ff,shape:circle;
+          classDef store fill:#b45309,stroke:#fde68a,stroke-width:2px,color:#fffbeb;
+
+          %% External Entities (Squares)
+          C[Candidate]:::entity
+          R[Recruiter]:::entity
+          A[Admin]:::entity
+
+          %% Processes (Circles)
+          P1((1.0 Authentication & Profile Mgmt)):::process
+          P2((2.0 Job Management)):::process
+          P3((3.0 Application Processing)):::process
+          P4((4.0 System Administration)):::process
+
+          %% Data Stores (Cylinders for standard notation)
+          D1[(D1: User Database)]:::store
+          D2[(D2: Job Database)]:::store
+          D3[(D3: Application Database)]:::store
+
+          %% ----- Authentication Flows -----
+          C -- Reg/Login Details --> P1
+          P1 -- Auth Token --> C
+          R -- Reg/Login Details --> P1
+          P1 -- Auth Token --> R
+          A -- Login Details --> P1
+          P1 -- Auth Token --> A
+          P1 -- Store/Verify Credentials --> D1
+          D1 -. User Data .-> P1
+
+          %% ----- Job Management Flows -----
+          R -- Create/Edit/Delete Job --> P2
+          P2 -- Confirmation & My Jobs List --> R
+          P2 -- Write Job Details --> D2
+          
+          C -- Browse/Search Jobs --> P2
+          D2 -. Available Jobs Data .-> P2
+          P2 -- Job Listings & Details --> C
+
+          %% ----- Application Processing Flows -----
+          C -- Job App + Resume Upload --> P3
+          D2 -. Validate Job Exists .-> P3
+          P3 -- Store Application --> D3
+          P3 -- App Submission Confirmation --> C
+          
+          R -- View Applicants Request --> P3
+          D3 -. Applicant & Resume Data .-> P3
+          P3 -- List of Applicants --> R
+          
+          R -- Update Status Shortlist/Reject --> P3
+          P3 -- Status Update --> D3
+          P3 -- Status Notification --> C
+
+          %% ----- System Admin Flows -----
+          A -- Query Stats / Delete Request --> P4
+          P4 -- Read/Delete Users --> D1
+          P4 -- Read/Delete Jobs --> D2
+          D1 -. User Stats .-> P4
+          D2 -. Job Stats .-> P4
+          P4 -- Dashboard Stats & Action Confirmation --> A
+    </div>
+  </div>
+
+  <div class="analysis-section">
+    <h2>Structured Process & Flow Analysis</h2>
+    
+    <div class="process-card">
+      <h3>1.0 Authentication & Profile Management</h3>
+      <p>Handles onboarding and session management for all actors.</p>
+      <ul>
+        <li><strong>Input Data:</strong> <span class="tag tag-admin">Admin</span> <span class="tag tag-recruiter">Recruiter</span> <span class="tag tag-candidate">Candidate</span> ➔ Registration or Login Credentials.</li>
+        <li><strong>Data Store Interaction:</strong> 
+          <ul>
+            <li>Writes new user profiles to <strong>D1: User Database</strong>.</li>
+            <li>Reads/Validates passwords from <strong>D1: User Database</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Resulting Output:</strong> Issues secure JWT Auth Tokens and Session Status back to the respective actor.</li>
+      </ul>
+    </div>
+
+    <div class="process-card">
+      <h3>2.0 Job Management</h3>
+      <p>Handles the posting, editing, and viewing of job listings.</p>
+      <ul>
+        <li><strong>Input Data (Recruiter):</strong> <span class="tag tag-recruiter">Recruiter</span> ➔ Job details (Title, Description, Salary, Location).</li>
+        <li><strong>Input Data (Candidate):</strong> <span class="tag tag-candidate">Candidate</span> ➔ Search parameters / request to view job details.</li>
+        <li><strong>Data Store Interaction:</strong> 
+          <ul>
+            <li>Writes new and updated jobs to <strong>D2: Job Database</strong>.</li>
+            <li>Reads active job listings from <strong>D2: Job Database</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Resulting Output:</strong> 
+          <ul>
+            <li><span class="tag tag-recruiter">Recruiter</span> ➔ Receives job creation confirmation and list of "My Jobs".</li>
+            <li><span class="tag tag-candidate">Candidate</span> ➔ Receives list of active job postings and detailed descriptions.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="process-card">
+      <h3>3.0 Application Processing & Screening</h3>
+      <p>Handles the submission of resumes and the screening pipeline.</p>
+      <ul>
+        <li><strong>Input Data (Candidate):</strong> <span class="tag tag-candidate">Candidate</span> ➔ Job Application submission and Resume file upload.</li>
+        <li><strong>Input Data (Recruiter):</strong> <span class="tag tag-recruiter">Recruiter</span> ➔ Request to view applicants for a specific job; Status updates (e.g., "Shortlisted", "Rejected").</li>
+        <li><strong>Data Store Interaction:</strong> 
+          <ul>
+            <li>Reads <strong>D2: Job Database</strong> to validate the job ID exists.</li>
+            <li>Writes new applications to <strong>D3: Application Database</strong>.</li>
+            <li>Updates application status in <strong>D3: Application Database</strong>.</li>
+            <li>Reads applicant data from <strong>D3: Application Database</strong> for recruiter review.</li>
+          </ul>
+        </li>
+        <li><strong>Resulting Output:</strong> 
+          <ul>
+            <li><span class="tag tag-candidate">Candidate</span> ➔ Receives application confirmation and subsequent status updates.</li>
+            <li><span class="tag tag-recruiter">Recruiter</span> ➔ Receives applicant list, resumes, and status confirmation.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="process-card">
+      <h3>4.0 System Administration</h3>
+      <p>Handles overarching system health and moderation.</p>
+      <ul>
+        <li><strong>Input Data (Admin):</strong> <span class="tag tag-admin">Admin</span> ➔ Requests for dashboard statistics; Commands to delete abusive users or inappropriate job listings.</li>
+        <li><strong>Data Store Interaction:</strong> 
+          <ul>
+            <li>Reads/Deletes from <strong>D1: User Database</strong>.</li>
+            <li>Reads/Deletes from <strong>D2: Job Database</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Resulting Output:</strong> <span class="tag tag-admin">Admin</span> ➔ Receives aggregated statistics (Total Users, Total Jobs, Total Applications) and confirmation of moderation actions.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

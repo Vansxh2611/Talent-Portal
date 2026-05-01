@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recruitment System Flowchart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b0f1a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 40px 20px 80px;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .header h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #818cf8, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+    .header p {
+      margin-top: 10px;
+      color: #64748b;
+      font-size: 1rem;
+    }
+
+    /* ── Legend ── */
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+    .legend-dot {
+      width: 14px; height: 14px;
+      border-radius: 4px;
+    }
+
+    /* ── Grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* ── Column ── */
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .col-header {
+      border-radius: 16px 16px 0 0;
+      padding: 18px 20px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .col-header svg { width: 22px; height: 22px; }
+
+    /* Admin */
+    .admin .col-header  { background: linear-gradient(135deg,#4f46e5,#7c3aed); }
+    .admin .flow-card   { border-color: rgba(124,58,237,0.35); }
+    .admin .flow-card:hover { border-color: #7c3aed; box-shadow: 0 0 0 1px #7c3aed, 0 8px 30px rgba(124,58,237,0.2); }
+    .admin .badge       { background: rgba(124,58,237,0.18); color: #a78bfa; }
+    .admin .connector   { background: linear-gradient(#7c3aed,#7c3aed); }
+
+    /* Recruiter */
+    .recruiter .col-header  { background: linear-gradient(135deg,#0284c7,#0ea5e9); }
+    .recruiter .flow-card   { border-color: rgba(14,165,233,0.35); }
+    .recruiter .flow-card:hover { border-color: #0ea5e9; box-shadow: 0 0 0 1px #0ea5e9, 0 8px 30px rgba(14,165,233,0.2); }
+    .recruiter .badge       { background: rgba(14,165,233,0.18); color: #38bdf8; }
+    .recruiter .connector   { background: linear-gradient(#0ea5e9,#0ea5e9); }
+
+    /* Candidate */
+    .candidate .col-header  { background: linear-gradient(135deg,#059669,#10b981); }
+    .candidate .flow-card   { border-color: rgba(16,185,129,0.35); }
+    .candidate .flow-card:hover { border-color: #10b981; box-shadow: 0 0 0 1px #10b981, 0 8px 30px rgba(16,185,129,0.2); }
+    .candidate .badge       { background: rgba(16,185,129,0.18); color: #34d399; }
+    .candidate .connector   { background: linear-gradient(#10b981,#10b981); }
+
+    /* ── Flow card ── */
+    .flow-card {
+      background: #141a2e;
+      border: 1px solid transparent;
+      padding: 16px 18px;
+      border-radius: 0;
+      transition: all 0.25s ease;
+      cursor: default;
+      position: relative;
+    }
+    .flow-card:first-of-type { border-radius: 0; }
+    .flow-card:last-of-type  { border-radius: 0 0 16px 16px; }
+
+    .flow-card .step-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+    .flow-card .step-desc {
+      font-size: 0.78rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+    .flow-card .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    /* ── Connector line between cards ── */
+    .connector {
+      width: 2px;
+      height: 18px;
+      margin: 0 auto;
+      opacity: 0.6;
+    }
+    /* arrow tip */
+    .connector-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .arrow-tip {
+      width: 0; height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+    }
+    .admin    .arrow-tip { border-top: 7px solid rgba(124,58,237,0.6); }
+    .recruiter .arrow-tip { border-top: 7px solid rgba(14,165,233,0.6); }
+    .candidate .arrow-tip { border-top: 7px solid rgba(16,185,129,0.6); }
+
+    /* ── Shared auth section ── */
+    .shared-section {
+      max-width: 1280px;
+      margin: 0 auto 40px;
+    }
+    .shared-card {
+      background: linear-gradient(135deg, rgba(30,41,59,0.9), rgba(15,23,42,0.9));
+      border: 1px solid rgba(148,163,184,0.15);
+      border-radius: 16px;
+      padding: 24px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .shared-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(99,102,241,0.06), rgba(16,185,129,0.06));
+      pointer-events: none;
+    }
+    .shared-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 4px;
+    }
+    .shared-card p {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+    .shared-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #475569;
+      margin-bottom: 12px;
+    }
+
+    /* three arrows down from shared */
+    .shared-arrows {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 1280px;
+      margin: 0 auto 0;
+      gap: 32px;
+    }
+    .shared-arrow-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .shared-arrow-line { width: 2px; height: 28px; opacity: 0.5; }
+    .admin-line    { background: #7c3aed; }
+    .recruiter-line{ background: #0ea5e9; }
+    .candidate-line{ background: #10b981; }
+    .admin-tip    { border-top: 7px solid rgba(124,58,237,0.6); }
+    .recruiter-tip{ border-top: 7px solid rgba(14,165,233,0.6); }
+    .candidate-tip{ border-top: 7px solid rgba(16,185,129,0.6); }
+
+    /* status badges in recruiter flow */
+    .status-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .status-chip {
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 20px;
+    }
+    .chip-applied     { background: rgba(99,102,241,0.2); color: #818cf8; }
+    .chip-reviewed    { background: rgba(234,179,8,0.2);  color: #facc15; }
+    .chip-shortlisted { background: rgba(16,185,129,0.2); color: #34d399; }
+    .chip-rejected    { background: rgba(239,68,68,0.2);  color: #f87171; }
+
+    @media (max-width: 900px) {
+      .grid, .shared-arrows { grid-template-columns: 1fr; }
+      .header h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Recruitment System — Flow Chart</h1>
+    <p>End-to-end system flow for each user role</p>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#7c3aed;"></div> Admin</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#0ea5e9;"></div> Recruiter</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#10b981;"></div> Candidate</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#475569;"></div> Shared</div>
+  </div>
+
+  <!-- Shared: Entry Point -->
+  <div class="shared-section">
+    <div class="shared-label" style="text-align:center;">Entry Point (All Roles)</div>
+    <div class="shared-card">
+      <h3>🌐 Visit Recruitment Portal</h3>
+      <p>User lands on the platform → chooses to Register or Login</p>
+    </div>
+  </div>
+
+  <!-- arrows down -->
+  <div class="shared-arrows" style="margin-bottom:0;">
+    <div class="shared-arrow-col">
+      <div class="shared-arrow-line admin-line"></div>
+      <div class="arrow-tip admin-tip"></div>
+    </div>
+    <div class="shared-arrow-col">
+      <div class="shared-arrow-line recruiter-line"></div>
+      <div class="arrow-tip recruiter-tip"></div>
+    </div>
+    <div class="shared-arrow-col">
+      <div class="shared-arrow-line candidate-line"></div>
+      <div class="arrow-tip candidate-tip"></div>
+    </div>
+  </div>
+
+  <!-- Three columns -->
+  <div class="grid">
+
+    <!-- ══════ ADMIN ══════ -->
+    <div class="column admin">
+      <div class="col-header">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        Admin
+      </div>
+
+      <div class="flow-card">
+        <div class="badge">Step 1</div>
+        <div class="step-title">🔐 Admin Login</div>
+        <div class="step-desc">Logs in with pre-seeded admin credentials via <code>/api/auth/login</code>. JWT issued on success.</div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 2</div>
+        <div class="step-title">📊 View Dashboard Stats</div>
+        <div class="step-desc">Fetches total Users, Jobs, and Applications via <code>GET /api/admin/stats</code>.</div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 3</div>
+        <div class="step-title">👥 Manage Users</div>
+        <div class="step-desc">Views all registered users (Candidates + Recruiters) via <code>GET /api/admin/users</code>.</div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 4</div>
+        <div class="step-title">🗑️ Delete User</div>
+        <div class="step-desc">Removes any user from the system via <code>DELETE /api/admin/users/:id</code>.</div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 5</div>
+        <div class="step-title">📋 View All Jobs</div>
+        <div class="step-desc">Sees every job posted across all recruiters via <code>GET /api/admin/jobs</code> (populated with recruiter info).</div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 6</div>
+        <div class="step-title">🗑️ Delete Job</div>
+        <div class="step-desc">Removes any job listing from the platform via <code>DELETE /api/admin/jobs/:id</code>.</div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 7</div>
+        <div class="step-title">🚪 Logout</div>
+        <div class="step-desc">JWT cleared from client. Admin session ends. All protected routes become inaccessible.</div>
+      </div>
+    </div>
+
+    <!-- ══════ RECRUITER ══════ -->
+    <div class="column recruiter">
+      <div class="col-header">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Recruiter
+      </div>
+
+      <div class="flow-card">
+        <div class="badge">Step 1</div>
+        <div class="step-title">📝 Register / Login</div>
+        <div class="step-desc">Registers with role = <strong>recruiter</strong> via <code>POST /api/auth/register</code>. Then logs in to receive JWT token.</div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 2</div>
+        <div class="step-title">➕ Create Job Listing</div>
+        <div class="step-desc">Posts a new job with title, company, description, location, salary via <code>POST /api/jobs</code>.</div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 3</div>
+        <div class="step-title">📂 View My Jobs</div>
+        <div class="step-desc">Lists only their own posted jobs via <code>GET /api/jobs/my</code>.</div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 4</div>
+        <div class="step-title">✏️ Edit Job</div>
+        <div class="step-desc">Updates title, description, salary, location for owned jobs via <code>PUT /api/jobs/:id</code>. Ownership verified server-side.</div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 5</div>
+        <div class="step-title">👀 View Applicants</div>
+        <div class="step-desc">Sees all candidates who applied to a specific job via <code>GET /api/applications/job/:jobId</code>. Includes name, email, resume link.</div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 6</div>
+        <div class="step-title">🔄 Update Application Status</div>
+        <div class="step-desc">Changes an applicant's status via <code>PATCH /api/applications/:id/status</code>.
+          <div class="status-row">
+            <span class="status-chip chip-applied">Applied</span>
+            <span class="status-chip chip-reviewed">Reviewed</span>
+            <span class="status-chip chip-shortlisted">Shortlisted</span>
+            <span class="status-chip chip-rejected">Rejected</span>
+          </div>
+        </div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 7</div>
+        <div class="step-title">🗑️ Delete Job</div>
+        <div class="step-desc">Removes an owned job listing via <code>DELETE /api/jobs/:id</code>. Ownership check enforced.</div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 8</div>
+        <div class="step-title">🚪 Logout</div>
+        <div class="step-desc">JWT cleared client-side. Recruiter session ends.</div>
+      </div>
+    </div>
+
+    <!-- ══════ CANDIDATE ══════ -->
+    <div class="column candidate">
+      <div class="col-header">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        Candidate
+      </div>
+
+      <div class="flow-card">
+        <div class="badge">Step 1</div>
+        <div class="step-title">📝 Register / Login</div>
+        <div class="step-desc">Registers with role = <strong>candidate</strong> via <code>POST /api/auth/register</code>. Then logs in to receive JWT token.</div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 2</div>
+        <div class="step-title">🔍 Browse All Jobs</div>
+        <div class="step-desc">Views all available job listings (public route) via <code>GET /api/jobs</code>. No authentication required.</div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 3</div>
+        <div class="step-title">🔎 View Job Details</div>
+        <div class="step-desc">Reads full job description, company, location, salary via <code>GET /api/jobs/:id</code>.</div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 4</div>
+        <div class="step-title">📤 Apply to Job</div>
+        <div class="step-desc">Submits application with resume (PDF/DOC/DOCX ≤ 5MB) via <code>POST /api/applications/apply</code>. Duplicate applications blocked automatically.</div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 5</div>
+        <div class="step-title">📋 View My Applications</div>
+        <div class="step-desc">Tracks all submitted applications with job details via <code>GET /api/applications/my</code>.</div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 6</div>
+        <div class="step-title">📊 Track Application Status</div>
+        <div class="step-desc">Sees live status updates set by the recruiter:
+          <div class="status-row">
+            <span class="status-chip chip-applied">Applied</span>
+            <span class="status-chip chip-reviewed">Reviewed</span>
+            <span class="status-chip chip-shortlisted">Shortlisted</span>
+            <span class="status-chip chip-rejected">Rejected</span>
+          </div>
+        </div>
+      </div>
+      <div class="connector-wrap"><div class="connector"></div><div class="arrow-tip"></div></div>
+
+      <div class="flow-card">
+        <div class="badge">Step 7</div>
+        <div class="step-title">🚪 Logout</div>
+        <div class="step-desc">JWT cleared client-side. Candidate session ends.</div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+
+  <!-- Shared footer note -->
+  <div style="max-width:1280px;margin:48px auto 0;text-align:center;">
+    <div style="background:rgba(15,23,42,0.8);border:1px solid rgba(148,163,184,0.1);border-radius:12px;padding:20px 32px;display:inline-block;">
+      <p style="font-size:0.8rem;color:#475569;line-height:1.7;">
+        🔒 All protected routes require <strong style="color:#818cf8;">Bearer JWT token</strong> in the Authorization header &nbsp;·&nbsp;
+        Roles enforced server-side via <strong style="color:#38bdf8;">authorizeRoles middleware</strong> &nbsp;·&nbsp;
+        Passwords hashed with <strong style="color:#34d399;">bcrypt</strong>
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>

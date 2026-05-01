@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Level 1 DFD – Recruitment Management System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #080d1a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 20px 60px;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #818cf8, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      color: #475569;
+      font-size: 0.88rem;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .badge-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .b-rect  { background: rgba(99,102,241,0.15); color: #818cf8; border: 1px solid rgba(99,102,241,0.3); }
+    .b-circ  { background: rgba(56,189,248,0.12); color: #38bdf8; border: 1px solid rgba(56,189,248,0.25); }
+    .b-store { background: rgba(245,158,11,0.12); color: #fbbf24; border: 1px solid rgba(245,158,11,0.25); }
+    .b-arrow { background: rgba(52,211,153,0.12); color: #34d399; border: 1px solid rgba(52,211,153,0.25); }
+
+    .canvas-wrap {
+      width: 100%;
+      max-width: 1200px;
+      background: #0d1424;
+      border: 1px solid rgba(148,163,184,0.08);
+      border-radius: 24px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+    svg { display: block; margin: 0 auto; }
+  </style>
+</head>
+<body>
+
+  <h1>Level 1 DFD</h1>
+  <p class="subtitle">Recruitment Management System &nbsp;|&nbsp; Core Processes and Data Stores</p>
+
+  <div class="badge-row">
+    <div class="badge b-rect">■ Rectangle = External Entity</div>
+    <div class="badge b-circ">● Circle = Process</div>
+    <div class="badge b-store">▤ Open Rectangle = Data Store</div>
+    <div class="badge b-arrow">→ Arrow = Data Flow</div>
+  </div>
+
+  <div class="canvas-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850">
+      <defs>
+        <!-- Gradients -->
+        <linearGradient id="grad-admin" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#312e81"/><stop offset="100%" stop-color="#1e1b4b"/>
+        </linearGradient>
+        <linearGradient id="grad-recruiter" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0c4a6e"/><stop offset="100%" stop-color="#082f49"/>
+        </linearGradient>
+        <linearGradient id="grad-candidate" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#064e3b"/><stop offset="100%" stop-color="#022c22"/>
+        </linearGradient>
+        <radialGradient id="grad-process" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#1e3a5f"/><stop offset="100%" stop-color="#0d1a30"/>
+        </radialGradient>
+        <linearGradient id="grad-store" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#78350f"/><stop offset="100%" stop-color="#451a03"/>
+        </linearGradient>
+
+        <!-- Glows -->
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="6" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+
+        <!-- Arrow Markers -->
+        <marker id="arrow-flow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#94a3b8" opacity="0.8"/>
+        </marker>
+        <marker id="arrow-flow-r" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto">
+          <polygon points="8 0, 0 3, 8 6" fill="#94a3b8" opacity="0.8"/>
+        </marker>
+      </defs>
+
+      <!-- Background Grid -->
+      <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(148,163,184,0.03)" stroke-width="1"/>
+      </pattern>
+      <rect width="1200" height="850" fill="url(#grid)"/>
+
+      <!-- ==============================================
+           ENTITIES (Left Column: x = 50)
+      =============================================== -->
+      
+      <!-- Admin (y=100) -->
+      <g transform="translate(50, 100)" filter="url(#glow)">
+        <rect x="0" y="0" width="160" height="70" rx="8" fill="url(#grad-admin)" stroke="#7c3aed" stroke-width="2"/>
+        <text x="80" y="30" text-anchor="middle" font-family="Inter" font-size="10" fill="#a78bfa">External Entity</text>
+        <text x="80" y="50" text-anchor="middle" font-family="Inter" font-size="14" font-weight="700" fill="#c4b5fd">ADMIN</text>
+      </g>
+
+      <!-- Recruiter (y=380) -->
+      <g transform="translate(50, 380)" filter="url(#glow)">
+        <rect x="0" y="0" width="160" height="70" rx="8" fill="url(#grad-recruiter)" stroke="#0ea5e9" stroke-width="2"/>
+        <text x="80" y="30" text-anchor="middle" font-family="Inter" font-size="10" fill="#38bdf8">External Entity</text>
+        <text x="80" y="50" text-anchor="middle" font-family="Inter" font-size="14" font-weight="700" fill="#7dd3fc">RECRUITER</text>
+      </g>
+
+      <!-- Candidate (y=660) -->
+      <g transform="translate(50, 660)" filter="url(#glow)">
+        <rect x="0" y="0" width="160" height="70" rx="8" fill="url(#grad-candidate)" stroke="#10b981" stroke-width="2"/>
+        <text x="80" y="30" text-anchor="middle" font-family="Inter" font-size="10" fill="#34d399">External Entity</text>
+        <text x="80" y="50" text-anchor="middle" font-family="Inter" font-size="14" font-weight="700" fill="#6ee7b7">CANDIDATE</text>
+      </g>
+
+      <!-- ==============================================
+           PROCESSES (Center Column: cx = 550)
+      =============================================== -->
+
+      <!-- P4.0 Admin Mgmt (y=120) -->
+      <g transform="translate(550, 120)" filter="url(#glow)">
+        <circle cx="0" cy="0" r="75" fill="url(#grad-process)" stroke="#38bdf8" stroke-width="2"/>
+        <line x1="-75" y1="-35" x2="75" y2="-35" stroke="#38bdf8" stroke-width="1" opacity="0.5"/>
+        <text x="0" y="-50" text-anchor="middle" font-family="Inter" font-size="12" font-weight="600" fill="#38bdf8">4.0</text>
+        <text x="0" y="-5" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#e2e8f0">Admin</text>
+        <text x="0" y="15" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#e2e8f0">Management</text>
+      </g>
+
+      <!-- P1.0 Auth (y=320) -->
+      <g transform="translate(550, 320)" filter="url(#glow)">
+        <circle cx="0" cy="0" r="75" fill="url(#grad-process)" stroke="#38bdf8" stroke-width="2"/>
+        <line x1="-75" y1="-35" x2="75" y2="-35" stroke="#38bdf8" stroke-width="1" opacity="0.5"/>
+        <text x="0" y="-50" text-anchor="middle" font-family="Inter" font-size="12" font-weight="600" fill="#38bdf8">1.0</text>
+        <text x="0" y="5" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#e2e8f0">Authentication</text>
+      </g>
+
+      <!-- P2.0 Job Mgmt (y=520) -->
+      <g transform="translate(550, 520)" filter="url(#glow)">
+        <circle cx="0" cy="0" r="75" fill="url(#grad-process)" stroke="#38bdf8" stroke-width="2"/>
+        <line x1="-75" y1="-35" x2="75" y2="-35" stroke="#38bdf8" stroke-width="1" opacity="0.5"/>
+        <text x="0" y="-50" text-anchor="middle" font-family="Inter" font-size="12" font-weight="600" fill="#38bdf8">2.0</text>
+        <text x="0" y="-5" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#e2e8f0">Job</text>
+        <text x="0" y="15" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#e2e8f0">Management</text>
+      </g>
+
+      <!-- P3.0 App Mgmt (y=720) -->
+      <g transform="translate(550, 720)" filter="url(#glow)">
+        <circle cx="0" cy="0" r="75" fill="url(#grad-process)" stroke="#38bdf8" stroke-width="2"/>
+        <line x1="-75" y1="-35" x2="75" y2="-35" stroke="#38bdf8" stroke-width="1" opacity="0.5"/>
+        <text x="0" y="-50" text-anchor="middle" font-family="Inter" font-size="12" font-weight="600" fill="#38bdf8">3.0</text>
+        <text x="0" y="-5" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#e2e8f0">Application</text>
+        <text x="0" y="15" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#e2e8f0">Management</text>
+      </g>
+
+
+      <!-- ==============================================
+           DATA STORES (Right Column: x = 950)
+      =============================================== -->
+      
+      <!-- D1 Users DB (y=220) -->
+      <g transform="translate(950, 220)" filter="url(#glow)">
+        <!-- open rectangle -->
+        <line x1="0" y1="0" x2="160" y2="0" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="0" y1="60" x2="160" y2="60" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="0" y1="0" x2="0" y2="60" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="30" y1="0" x2="30" y2="60" stroke="#fbbf24" stroke-width="1" opacity="0.6"/>
+        <rect x="0" y="0" width="160" height="60" fill="url(#grad-store)" opacity="0.7"/>
+        <text x="15" y="35" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#fcd34d">D1</text>
+        <text x="95" y="35" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#fef3c7">Users DB</text>
+      </g>
+
+      <!-- D2 Jobs DB (y=490) -->
+      <g transform="translate(950, 490)" filter="url(#glow)">
+        <line x1="0" y1="0" x2="160" y2="0" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="0" y1="60" x2="160" y2="60" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="0" y1="0" x2="0" y2="60" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="30" y1="0" x2="30" y2="60" stroke="#fbbf24" stroke-width="1" opacity="0.6"/>
+        <rect x="0" y="0" width="160" height="60" fill="url(#grad-store)" opacity="0.7"/>
+        <text x="15" y="35" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#fcd34d">D2</text>
+        <text x="95" y="35" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#fef3c7">Jobs DB</text>
+      </g>
+
+      <!-- D3 Applications DB (y=700) -->
+      <g transform="translate(950, 690)" filter="url(#glow)">
+        <line x1="0" y1="0" x2="160" y2="0" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="0" y1="60" x2="160" y2="60" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="0" y1="0" x2="0" y2="60" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="30" y1="0" x2="30" y2="60" stroke="#fbbf24" stroke-width="1" opacity="0.6"/>
+        <rect x="0" y="0" width="160" height="60" fill="url(#grad-store)" opacity="0.7"/>
+        <text x="15" y="35" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#fcd34d">D3</text>
+        <text x="95" y="35" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#fef3c7">Applications DB</text>
+      </g>
+
+
+      <!-- ==============================================
+           DATA FLOWS (Arrows)
+      =============================================== -->
+      
+      <!-- Flow styling helper: all flows use dashed line for Request/Input, solid for Response/Output -->
+      
+      <!-- 1. Admin <-> P4.0 -->
+      <path d="M 210 120 L 475 120" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-flow)"/>
+      <text x="340" y="112" text-anchor="middle" font-family="Inter" font-size="10" fill="#cbd5e1">Delete User/Job, View Stats</text>
+      
+      <path d="M 475 140 L 210 140" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-flow-r)"/>
+      <text x="340" y="156" text-anchor="middle" font-family="Inter" font-size="10" fill="#cbd5e1">Dashboard Stats, Lists</text>
+
+      <!-- 2. Admin <-> P1.0 -->
+      <path d="M 180 170 C 250 240 350 290 478 305" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-flow)"/>
+      <text x="310" y="240" text-anchor="middle" font-family="Inter" font-size="10" fill="#cbd5e1">Login Credentials</text>
+
+      <!-- 3. Recruiter <-> P1.0 -->
+      <path d="M 210 400 C 280 370 380 340 478 335" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-flow)"/>
+      <text x="330" y="375" text-anchor="middle" font-family="Inter" font-size="10" fill="#cbd5e1">Reg/Login Credentials</text>
+      
+      <!-- JWT response shared for P1.0 -->
+      <path d="M 475 320 L 375 320" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-flow-r)"/>
+      <text x="420" y="312" text-anchor="middle" font-family="Inter" font-size="10" fill="#cbd5e1">JWT Token (to all)</text>
+
+      <!-- 4. Recruiter <-> P2.0 -->
+      <path d="M 210 430 C 280 470 380 500 478 510" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-flow)"/>
+      <text x="330" y="470" text-anchor="middle" font-family="Inter" font-size="10" fill="#cbd5e1">Job Details (Create/Edit)</text>
+      <path d="M 478 530 C 380 520 280 480 210 445" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-flow-r)"/>
+      <text x="330" y="525" text-anchor="middle" font-family="Inter" font-size="10" fill="#cbd5e1">My Jobs List, Conf.</text>
+
+      <!-- 5. Recruiter <-> P3.0 -->
+      <path d="M 130 450 C 130 550 250 700 475 700" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-flow)"/>
+      <text x="250" y="600" text-anchor="middle" font-family="Inter" font-size="10" fill="#cbd5e1">Status Update</text>
+      <path d="M 475 715 C 220 715 150 560 150 450" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-flow-r)"/>
+      <text x="310" y="680" text-anchor="middle" font-family="Inter" font-size="10" fill="#cbd5e1">Applicants List</text>
+
+      <!-- 6. Candidate <-> P1.0 -->
+      <path d="M 130 660 C 130 550 250 350 480 345" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-flow)"/>
+      <text x="250" y="500" text-anchor="middle" font-family="Inter" font-size="10" fill="#cbd5e1">Reg/Login Credentials</text>
+
+      <!-- 7. Candidate <-> P2.0 -->
+      <path d="M 180 660 C 250 600 350 550 480 540" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-flow)"/>
+      <text x="320" y="590" text-anchor="middle" font-family="Inter" font-size="10" fill="#cbd5e1">Browse / View Job</text>
+      <path d="M 480 555 C 360 570 260 620 190 660" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-flow-r)"/>
+      <text x="360" y="615" text-anchor="middle" font-family="Inter" font-size="10" fill="#cbd5e1">Job Listings, Details</text>
+
+      <!-- 8. Candidate <-> P3.0 -->
+      <path d="M 210 685 C 280 690 380 710 475 730" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-flow)"/>
+      <text x="340" y="725" text-anchor="middle" font-family="Inter" font-size="10" fill="#cbd5e1">Job App + Resume</text>
+      <path d="M 475 745 C 380 725 280 705 210 700" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-flow-r)"/>
+      <text x="340" y="760" text-anchor="middle" font-family="Inter" font-size="10" fill="#cbd5e1">App Conf., Status</text>
+
+      <!-- Processes to Data Stores -->
+
+      <!-- P4.0 -> D1, D2 -->
+      <path d="M 625 120 C 700 120 800 230 950 240" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-flow)"/>
+      <text x="760" y="160" text-anchor="middle" font-family="Inter" font-size="9" fill="#cbd5e1">Read/Delete User</text>
+
+      <path d="M 620 140 C 700 160 800 480 950 510" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-flow)"/>
+      <text x="740" y="300" text-anchor="middle" font-family="Inter" font-size="9" fill="#cbd5e1">Read/Delete Job</text>
+
+      <!-- P1.0 -> D1 -->
+      <path d="M 625 320 C 700 320 800 260 950 250" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-flow)"/>
+      <text x="760" y="280" text-anchor="middle" font-family="Inter" font-size="9" fill="#cbd5e1">Store/Verify User</text>
+
+      <!-- P2.0 -> D2 -->
+      <path d="M 625 520 L 950 520" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-flow)"/>
+      <text x="780" y="510" text-anchor="middle" font-family="Inter" font-size="9" fill="#cbd5e1">Write/Read/Delete Job</text>
+
+      <!-- P3.0 -> D3, D2 -->
+      <path d="M 625 720 L 950 720" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-flow)"/>
+      <text x="780" y="710" text-anchor="middle" font-family="Inter" font-size="9" fill="#cbd5e1">Store/Read Application</text>
+
+      <path d="M 620 700 C 700 680 800 550 950 530" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-flow)"/>
+      <text x="770" y="640" text-anchor="middle" font-family="Inter" font-size="9" fill="#cbd5e1">Verify Job Exists / Own</text>
+
+    </svg>
+  </div>
+</body>
+</html>

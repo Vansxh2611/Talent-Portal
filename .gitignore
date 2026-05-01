@@ -1,0 +1,9 @@
+# Backend
+node_modules/
+.env
+uploads/*
+!uploads/.gitkeep
+
+# Frontend
+frontend/node_modules/
+frontend/build/

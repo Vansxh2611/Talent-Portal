@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1-Level DFD - Recruitment Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: normal;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+        h2 {
+            font-size: 24px;
+            font-weight: normal;
+            margin-top: 0;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .canvas-container {
+            width: 100%;
+            max-width: 1400px;
+            overflow-x: auto;
+        }
+        svg {
+            display: block;
+            margin: 0 auto;
+        }
+        text {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+        .title-text {
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .process-title {
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .flow-label {
+            font-size: 12px;
+            fill: #000;
+        }
+        .store-id {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>1- Level DFD</h1>
+    <h2>Recruitment Management System</h2>
+
+    <div class="canvas-container">
+        <!-- SVG Canvas: 1300x1000 -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+            <defs>
+                <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+                    <polygon points="0 1, 10 5, 0 9" fill="#000" />
+                </marker>
+            </defs>
+
+            <!-- ==============================================
+                 ENTITIES (Rectangles)
+            =============================================== -->
+            
+            <!-- ADMIN (x=50, y=100) -->
+            <g transform="translate(50, 80)">
+                <rect x="0" y="0" width="200" height="100" fill="#fff" stroke="#000" stroke-width="2"/>
+                <text x="100" y="55" text-anchor="middle" class="title-text">ADMIN</text>
+            </g>
+
+            <!-- RECRUITER (x=50, y=450) -->
+            <g transform="translate(50, 450)">
+                <rect x="0" y="0" width="200" height="100" fill="#fff" stroke="#000" stroke-width="2"/>
+                <text x="100" y="55" text-anchor="middle" class="title-text">RECRUITER</text>
+            </g>
+
+            <!-- CANDIDATE (x=50, y=800) -->
+            <g transform="translate(50, 800)">
+                <rect x="0" y="0" width="200" height="100" fill="#fff" stroke="#000" stroke-width="2"/>
+                <text x="100" y="45" text-anchor="middle" class="title-text">CANDIDATE</text>
+                <text x="100" y="65" text-anchor="middle" font-size="13">(Job Seeker)</text>
+            </g>
+
+
+            <!-- ==============================================
+                 PROCESSES (Circles)
+            =============================================== -->
+            
+            <!-- 4.0 Admin Management (x=550, y=130) -->
+            <g transform="translate(550, 130)">
+                <circle cx="0" cy="0" r="90" fill="#fff" stroke="#000" stroke-width="2"/>
+                <text x="0" y="-15" text-anchor="middle" class="process-title">4.0</text>
+                <text x="0" y="5" text-anchor="middle" class="process-title">Admin</text>
+                <text x="0" y="25" text-anchor="middle" class="process-title">Management</text>
+            </g>
+
+            <!-- 1.0 Authentication (x=550, y=350) -->
+            <g transform="translate(550, 350)">
+                <circle cx="0" cy="0" r="90" fill="#fff" stroke="#000" stroke-width="2"/>
+                <text x="0" y="-5" text-anchor="middle" class="process-title">1.0</text>
+                <text x="0" y="15" text-anchor="middle" class="process-title">Authentication</text>
+            </g>
+
+            <!-- 2.0 Job Management (x=550, y=600) -->
+            <g transform="translate(550, 600)">
+                <circle cx="0" cy="0" r="90" fill="#fff" stroke="#000" stroke-width="2"/>
+                <text x="0" y="-15" text-anchor="middle" class="process-title">2.0</text>
+                <text x="0" y="5" text-anchor="middle" class="process-title">Job</text>
+                <text x="0" y="25" text-anchor="middle" class="process-title">Management</text>
+            </g>
+
+            <!-- 3.0 Application Processing (x=550, y=850) -->
+            <g transform="translate(550, 850)">
+                <circle cx="0" cy="0" r="90" fill="#fff" stroke="#000" stroke-width="2"/>
+                <text x="0" y="-15" text-anchor="middle" class="process-title">3.0</text>
+                <text x="0" y="5" text-anchor="middle" class="process-title">Application</text>
+                <text x="0" y="25" text-anchor="middle" class="process-title">Processing</text>
+            </g>
+
+
+            <!-- ==============================================
+                 DATA STORES (Open Rectangles)
+            =============================================== -->
+            
+            <!-- D1 Users DB (x=1000, y=240) -->
+            <g transform="translate(950, 240)">
+                <path d="M 220 0 L 0 0 L 0 60 L 220 60" fill="none" stroke="#000" stroke-width="2"/>
+                <line x1="40" y1="0" x2="40" y2="60" stroke="#000" stroke-width="2"/>
+                <text x="20" y="35" text-anchor="middle" class="store-id">D1</text>
+                <text x="55" y="35" class="title-text">Users DB</text>
+            </g>
+
+            <!-- D2 Jobs DB (x=1000, y=570) -->
+            <g transform="translate(950, 570)">
+                <path d="M 220 0 L 0 0 L 0 60 L 220 60" fill="none" stroke="#000" stroke-width="2"/>
+                <line x1="40" y1="0" x2="40" y2="60" stroke="#000" stroke-width="2"/>
+                <text x="20" y="35" text-anchor="middle" class="store-id">D2</text>
+                <text x="55" y="35" class="title-text">Jobs DB</text>
+            </g>
+
+            <!-- D3 Applications DB (x=1000, y=820) -->
+            <g transform="translate(950, 820)">
+                <path d="M 220 0 L 0 0 L 0 60 L 220 60" fill="none" stroke="#000" stroke-width="2"/>
+                <line x1="40" y1="0" x2="40" y2="60" stroke="#000" stroke-width="2"/>
+                <text x="20" y="35" text-anchor="middle" class="store-id">D3</text>
+                <text x="55" y="35" class="title-text">Applications DB</text>
+            </g>
+
+
+            <!-- ==============================================
+                 DATA FLOWS (Lines with Arrows)
+            =============================================== -->
+            
+            <!-- ADMIN <-> 4.0 Admin Mgmt -->
+            <line x1="250" y1="110" x2="455" y2="110" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="350" y="102" text-anchor="middle" class="flow-label">Delete User / Job Request, View Stats</text>
+
+            <line x1="455" y1="150" x2="250" y2="150" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="350" y="142" text-anchor="middle" class="flow-label">Dashboard Stats, User List / Job List</text>
+
+            <!-- ADMIN <-> 1.0 Auth -->
+            <path d="M 150 180 L 150 280 L 465 315" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="250" y="272" text-anchor="middle" class="flow-label">Login Credentials</text>
+
+            <path d="M 465 330 L 180 300 L 180 180" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="290" y="335" text-anchor="middle" class="flow-label">JWT Token</text>
+
+
+            <!-- RECRUITER <-> 1.0 Auth -->
+            <path d="M 150 450 L 150 380 L 460 365" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="280" y="375" text-anchor="middle" class="flow-label">Register / Login Credentials</text>
+
+            <path d="M 460 380 L 180 400 L 180 450" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="280" y="415" text-anchor="middle" class="flow-label">JWT Token</text>
+
+            <!-- RECRUITER <-> 2.0 Job Mgmt -->
+            <line x1="250" y1="480" x2="475" y2="555" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="380" y="505" text-anchor="middle" class="flow-label">Job Details (Create / Edit)</text>
+
+            <line x1="465" y1="580" x2="250" y2="510" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="360" y="565" text-anchor="middle" class="flow-label">My Jobs List / Confirmation</text>
+
+            <!-- RECRUITER <-> 3.0 App Processing -->
+            <path d="M 100 550 L 100 700 L 470 805" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="220" y="700" text-anchor="middle" class="flow-label">Application Status Update</text>
+
+            <path d="M 465 830 L 130 730 L 130 550" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="270" y="760" text-anchor="middle" class="flow-label">Applicants List / Confirmation</text>
+
+
+            <!-- CANDIDATE <-> 1.0 Auth -->
+            <path d="M 50 850 L 20 850 L 20 350 L 460 350" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="140" y="342" text-anchor="middle" class="flow-label">Register / Login Credentials</text>
+
+            <!-- CANDIDATE <-> 2.0 Job Mgmt -->
+            <path d="M 150 800 L 150 630 L 460 615" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="300" y="625" text-anchor="middle" class="flow-label">Browse / View Job Request</text>
+
+            <path d="M 460 635 L 180 650 L 180 800" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="310" y="670" text-anchor="middle" class="flow-label">Job Listings / Details</text>
+
+            <!-- CANDIDATE <-> 3.0 App Processing -->
+            <line x1="250" y1="830" x2="460" y2="830" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="350" y="822" text-anchor="middle" class="flow-label">Job Application + Resume</text>
+
+            <line x1="460" y1="870" x2="250" y2="870" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="350" y="862" text-anchor="middle" class="flow-label">Application Confirmation, Status Updates</text>
+
+            <!-- CANDIDATE JWT Flow (separate line for clarity) -->
+            <path d="M 515 435 L 430 460 L 430 830 L 250 850" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="350" y="450" text-anchor="middle" class="flow-label">JWT Token</text>
+
+
+            <!-- ==============================================
+                 PROCESSES TO DATA STORES
+            =============================================== -->
+            
+            <!-- 4.0 Admin Mgmt -> D1, D2 -->
+            <line x1="640" y1="130" x2="945" y2="250" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="780" y="180" text-anchor="middle" class="flow-label">Read / Delete Users</text>
+
+            <path d="M 635 150 L 780 180 L 950 585" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="830" y="370" text-anchor="middle" class="flow-label">Read / Delete Jobs</text>
+
+            <!-- 1.0 Auth -> D1 -->
+            <line x1="640" y1="350" x2="945" y2="280" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="790" y="305" text-anchor="middle" class="flow-label">Verify / Store User</text>
+
+            <!-- 2.0 Job Mgmt -> D2 -->
+            <line x1="640" y1="600" x2="945" y2="600" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="790" y="592" text-anchor="middle" class="flow-label">Write / Read / Delete Job</text>
+
+            <!-- 3.0 App Processing -> D2, D3 -->
+            <path d="M 640 850 L 750 850 L 945 615" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="750" y="730" text-anchor="middle" class="flow-label">Verify Job Exists / Ownership</text>
+
+            <line x1="640" y1="870" x2="945" y2="850" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="790" y="855" text-anchor="middle" class="flow-label">Store / Update / Read Application</text>
+
+        </svg>
+    </div>
+
+</body>
+</html>
